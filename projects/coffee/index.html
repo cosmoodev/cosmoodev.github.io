@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Север — спешелти-кофейня: кофе, десерты и медленная обжарка. Концепт-проект cosmo.">
+  <meta name="description" content="Север — спешелти-кофейня: кофе, десерты и медленная обжарка.">
   <meta name="theme-color" content="#F3EADF">
   <title>Север — кофейня</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,59 +59,18 @@
           </ul>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
+        <div class="hero-art">
           <div class="arch">
-            <svg class="cup-art" viewBox="0 0 560 620">
-              <defs>
-                <linearGradient id="cupBody" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#FBF5EA"/>
-                  <stop offset="1" stop-color="#D9C7B2"/>
-                </linearGradient>
-                <radialGradient id="coffee" cx=".5" cy=".4" r=".7">
-                  <stop offset="0" stop-color="#8A4B2A"/>
-                  <stop offset="1" stop-color="#3A1C10"/>
-                </radialGradient>
-                <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="12"/>
-                </filter>
-                <path id="ringPath" d="M280,72a228,228 0 1,1 0,456a228,228 0 1,1 0,-456"/>
-              </defs>
-
-              <circle cx="280" cy="300" r="245" fill="#C45A2C" opacity=".13"/>
-              <g class="ring">
-                <text fill="#C45A2C" font-family="Golos Text, sans-serif" font-size="13" letter-spacing="5">
-                  <textPath href="#ringPath" startOffset="1%">SEVER COFFEE · SLOW ROAST · SEVER COFFEE · SLOW ROAST ·</textPath>
-                </text>
-              </g>
-
-              <ellipse cx="280" cy="538" rx="150" ry="24" fill="#1A0E09" opacity=".28" filter="url(#soft)"/>
-
-              <g class="steam" fill="none" stroke="#C45A2C" stroke-width="4" stroke-linecap="round">
-                <path d="M224 226c-22-30 18-50 2-82"/>
-                <path d="M280 212c-20-34 20-54 2-90"/>
-                <path d="M336 226c-22-30 18-50 2-82"/>
-              </g>
-
-              <path d="M158 300h244v96c0 82-54 140-122 140s-122-58-122-140z" fill="url(#cupBody)"/>
-              <ellipse cx="280" cy="300" rx="122" ry="38" fill="#3A1C10"/>
-              <ellipse cx="280" cy="296" rx="102" ry="28" fill="url(#coffee)"/>
-              <ellipse cx="250" cy="288" rx="28" ry="8" fill="#B26A43" opacity=".55"/>
-              <path d="M402 332c66 0 94 32 94 76s-34 72-94 66" fill="none" stroke="#E8D8C4" stroke-width="24" stroke-linecap="round"/>
-              <path d="M188 322c8 90 46 154 90 176" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="8" stroke-linecap="round"/>
-
-              <g fill="#3A1C10">
-                <ellipse cx="112" cy="436" rx="19" ry="12" transform="rotate(-28 112 436)"/>
-                <ellipse cx="448" cy="456" rx="18" ry="11" transform="rotate(24 448 456)"/>
-                <ellipse cx="462" cy="250" rx="15" ry="9" transform="rotate(-18 462 250)"/>
-              </g>
-              <g fill="none" stroke="#C45A2C" stroke-width="2" opacity=".7">
-                <path d="M100 428c8 8 16 8 24 0"/>
-                <path d="M437 451c8-7 16-7 24 0"/>
-                <path d="M451 246c7 6 14 6 21 0"/>
-              </g>
-            </svg>
+            <img
+              class="hero-photo"
+              src="assets/sever-hero.jpg"
+              alt="Чашка спешелти-кофе и круассан в утреннем свете кофейни Север"
+              width="1024"
+              height="1280"
+              fetchpriority="high"
+            />
           </div>
-          <span class="sticker">обжарка<br>каждую неделю</span>
+          <span class="sticker">обжарка<br>каждую<br>неделю</span>
         </div>
       </div>
       <a class="scroll-cue" href="#about" aria-label="Прокрутить к разделу о нас"><span></span></a>
@@ -290,7 +249,7 @@
           </div>
           <button class="btn btn-submit" type="submit">Отправить заявку</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note">Демо-форма: данные никуда не отправляются.</p>
+          <p class="form-note">В рабочем проекте заявки автоматически приходят в Telegram или на почту.</p>
         </form>
       </div>
     </section>
@@ -299,7 +258,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a class="brand" href="#top">СЕВЕР<span>.</span></a>
-      <p>Дизайн и код — cosmo. Учебный концепт.</p>
+      <p>Дизайн и разработка — cosmo.</p>
       <nav aria-label="Навигация в подвале">
         <a href="#menu">Меню</a>
         <a href="#booking">Забронировать</a>

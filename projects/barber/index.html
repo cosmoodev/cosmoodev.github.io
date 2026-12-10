@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FORM — барбершоп: стрижка, борода, бритьё и уход. Концепт-проект cosmo.">
+  <meta name="description" content="FORM — барбершоп: стрижка, борода, бритьё и уход.">
   <meta name="theme-color" content="#101010">
   <title>FORM — барбершоп</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,39 +62,16 @@
           </ul>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <svg class="pole-art" viewBox="0 0 460 640">
-            <defs>
-              <clipPath id="poleClip">
-                <rect x="170" y="86" width="120" height="458" rx="60"/>
-              </clipPath>
-              <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#F7F2E7"/>
-                <stop offset="0.45" stop-color="#A99C85"/>
-                <stop offset="0.7" stop-color="#E7DDCB"/>
-                <stop offset="1" stop-color="#8C7F69"/>
-              </linearGradient>
-              <path id="poleRingPath" d="M230,105a210,210 0 1,1 0,420a210,210 0 1,1 0,-420"/>
-            </defs>
-
-            <circle cx="230" cy="315" r="210" fill="none" stroke="rgba(237,230,216,.12)"/>
-            <g class="pole-ring">
-              <text fill="#C9A227" font-family="Golos Text, sans-serif" font-size="12" letter-spacing="5">
-                <textPath href="#poleRingPath" startOffset="1%">FORM BARBER CLUB · EST. 2018 · FORM BARBER CLUB · EST. 2018 ·</textPath>
-              </text>
-            </g>
-
-            <rect x="148" y="58" width="164" height="28" rx="14" fill="url(#metal)"/>
-            <rect x="170" y="86" width="120" height="458" rx="60" fill="#EDE6D8"/>
-            <g clip-path="url(#poleClip)">
-              <rect x="150" y="70" width="160" height="500" fill="#EDE6D8"/>
-              <path d="M140 100L330 290M120 220L310 410M100 340L290 530M80 460L270 650" stroke="#C9A227" stroke-width="42"/>
-              <path d="M140 100L330 290M120 220L310 410M100 340L290 530M80 460L270 650" stroke="#101010" stroke-width="20"/>
-            </g>
-            <rect x="148" y="540" width="164" height="28" rx="14" fill="url(#metal)"/>
-            <rect x="210" y="568" width="40" height="34" fill="url(#metal)"/>
-            <circle cx="230" cy="608" r="10" fill="#C9A227"/>
-          </svg>
+        <div class="hero-art">
+          <div class="hero-photo-frame">
+            <img
+              src="assets/form-hero.jpg"
+              alt="Интерьер барбершопа FORM в тёмных тонах с кожаным креслом и латунным инструментом"
+              width="1024"
+              height="1280"
+              fetchpriority="high"
+            />
+          </div>
           <div class="roundel">точность<br>в каждой<br>детали</div>
         </div>
       </div>
@@ -320,7 +297,7 @@
           </div>
           <button class="btn btn-submit" type="submit">Отправить заявку</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note">Демо-форма: данные никуда не отправляются.</p>
+          <p class="form-note">В рабочем проекте заявки автоматически приходят в Telegram или на почту.</p>
         </form>
       </div>
     </section>
@@ -329,7 +306,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a class="brand" href="#top"><span class="brand-name">FORM</span><span class="brand-sub">barber club</span></a>
-      <p>Дизайн и код — cosmo. Учебный концепт.</p>
+      <p>Дизайн и разработка — cosmo.</p>
       <nav aria-label="Навигация в подвале">
         <a href="#services">Услуги</a>
         <a href="#booking">Запись</a>

@@ -371,6 +371,34 @@ h1 span {
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.5));
 }
 
+.hero-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--coal);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55);
+}
+
+.hero-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.22);
+  pointer-events: none;
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.hero-photo-frame:hover img {
+  transform: scale(1.03);
+}
+
 .pole-ring {
   transform-box: fill-box;
   transform-origin: center;

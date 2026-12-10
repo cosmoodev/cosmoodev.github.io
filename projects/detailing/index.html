@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="АПЕКС Детейлинг — оклейка полиуретановой плёнкой, восстановительная полировка, керамика 9H и защита салона с гарантией до 5 лет." />
+  <meta name="theme-color" content="#0A0B0E" />
+  <title>АПЕКС — студия детейлинга и защиты авто</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="АПЕКС — на главную">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>АПЕКС</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Навигация">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#packages">Пакеты</a>
+        <a href="#process">Стандарты</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#booking">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#calculator">Рассчитать цену</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Меню</button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация" hidden>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#packages">Пакеты</a>
+      <a href="#process">Стандарты</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#booking">Записаться</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Студия детейлинга · Екатеринбург</p>
+          <h1>Защита кузова, <span>которую не видно</span>.</h1>
+          <p class="hero-lead">
+            Оклеиваем автомобили полиуретаном 200 мкм, восстанавливаем заводской блеск и наносим керамику 9H в закрытом чистом боксе. Фиксируем смету до начала работ.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculator">Рассчитать стоимость</a>
+            <a class="btn btn-outline" href="#booking">Записаться на осмотр</a>
+          </div>
+
+          <ul class="hero-metrics" aria-label="Ключевые показатели">
+            <li>
+              <strong>200 мкм</strong>
+              <span>толщина полиуретана</span>
+            </li>
+            <li>
+              <strong>до 5 лет</strong>
+              <span>гарантия по договору</span>
+            </li>
+            <li>
+              <strong>100%</strong>
+              <span>фотоотчёт этапов в Telegram</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="assets/apex-hero.jpg"
+              alt="Чёрное спорткупе после нанесения керамического покрытия в чистом боксе студии АПЕКС"
+              width="1408"
+              height="792"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero-strip">
+            <span>Бокс №1 · климат 21 °C</span>
+            <span>Инспекционный свет CRI 98</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · Онлайн-расчёт</p>
+            <h2>Калькулятор стоимости</h2>
+          </div>
+          <p class="section-note">
+            Выберите класс автомобиля и нужные работы — смета и ориентировочный срок обновятся мгновенно.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-controls">
+            <div class="calc-block">
+              <p class="calc-label">Шаг 1 — Класс автомобиля</p>
+              <div class="class-pills" role="radiogroup" aria-label="Класс автомобиля">
+                <button class="class-pill is-active" type="button" data-multiplier="1" data-class-name="Седан / хэтчбек" aria-pressed="true">
+                  <strong>Седан / купе</strong>
+                  <span>BMW 3, Camry, Audi A4</span>
+                </button>
+                <button class="class-pill" type="button" data-multiplier="1.15" data-class-name="Кроссовер" aria-pressed="false">
+                  <strong>Кроссовер</strong>
+                  <span>BMW X3, Tiguan, Geely Monjaro</span>
+                </button>
+                <button class="class-pill" type="button" data-multiplier="1.32" data-class-name="Внедорожник / люкс" aria-pressed="false">
+                  <strong>Внедорожник / люкс</strong>
+                  <span>BMW X5, Cayenne, Land Cruiser</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <p class="calc-label">Шаг 2 — Выберите услуги</p>
+              <div class="service-checks">
+                <label class="service-check">
+                  <input type="checkbox" value="Оклейка зон риска" data-price="68000" data-days="2" checked />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-info">
+                    <strong>Оклейка зон риска полиуретаном</strong>
+                    <small>Бампер, капот, фары, передние крылья, зеркала, стойки</small>
+                  </span>
+                  <span class="check-price" data-base-price="68000">68 000 ₽</span>
+                </label>
+
+                <label class="service-check">
+                  <input type="checkbox" value="Полная оклейка кузова" data-price="195000" data-days="5" />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-info">
+                    <strong>Полная оклейка кузова полиуретаном</strong>
+                    <small>Глянец или сатиновый мат 200 мкм с подворотами</small>
+                  </span>
+                  <span class="check-price" data-base-price="195000">195 000 ₽</span>
+                </label>
+
+                <label class="service-check">
+                  <input type="checkbox" value="Полировка + керамика 9H" data-price="36000" data-days="2" checked />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-info">
+                    <strong>Восстановительная полировка + керамика 9H</strong>
+                    <small>Удаление до 95% рисок и паутинки, 2 слоя керамики</small>
+                  </span>
+                  <span class="check-price" data-base-price="36000">36 000 ₽</span>
+                </label>
+
+                <label class="service-check">
+                  <input type="checkbox" value="Химчистка и защита кожи" data-price="18000" data-days="1" />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-info">
+                    <strong>Детейлинг-химчистка и защита кожи салона</strong>
+                    <small>Бережная очистка паром, матовый консервант кожи</small>
+                  </span>
+                  <span class="check-price" data-base-price="18000">18 000 ₽</span>
+                </label>
+
+                <label class="service-check">
+                  <input type="checkbox" value="Антихром и атермальная тонировка" data-price="24000" data-days="1" />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-info">
+                    <strong>Антихром молдингов + атермальная тонировка</strong>
+                    <small>Чёрный глянец без снятия элементов, ГОСТ-пропускание</small>
+                  </span>
+                  <span class="check-price" data-base-price="24000">24 000 ₽</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <p class="summary-kicker">Предварительная смета</p>
+            <div class="summary-total" id="calc-total">104 000 ₽</div>
+            <p class="summary-meta">
+              <span id="calc-class-display">Седан / хэтчбек</span> · срок: <strong id="calc-days">3–4 дня</strong>
+            </p>
+
+            <ul class="summary-list" id="calc-list"></ul>
+
+            <div class="summary-bonus" id="calc-bonus">
+              Бонус при заказе от 80 000 ₽: <strong>гидрофобное покрытие «Антидождь» на все стёкла бесплатно</strong>.
+            </div>
+
+            <button class="btn btn-primary btn-full" id="apply-calc" type="button">
+              Зафиксировать расчёт и записаться
+            </button>
+            <p class="summary-hint">Точную смету подтвердим после бесплатного осмотра кузова толщиномером.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section packages-section" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · Готовые комплексы</p>
+            <h2>Три понятных пакета</h2>
+          </div>
+          <p class="section-note">
+            Подбираем состав работ под пробег и задачи — от новой машины из салона до полного восстановления.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+          <article class="package-card">
+            <div class="package-top">
+              <span class="package-code">01 / БЛЕСК</span>
+              <h3>Восстановление</h3>
+              <p>Для авто с пробегом 1–3 года: убираем паутинку после моек и возвращаем глубину цвета.</p>
+            </div>
+            <ul class="package-list">
+              <li>Трёхфазная детейлинг-мойка и чистка глиной</li>
+              <li>Двухэтапная восстановительная полировка</li>
+              <li>2 слоя керамики 9H на кузов</li>
+              <li>Антидождь на переднюю полусферу</li>
+            </ul>
+            <div class="package-foot">
+              <div class="package-price">от 36 000 ₽ <span>2 дня</span></div>
+              <button class="btn btn-outline btn-full package-pick" type="button" data-package="Пакет «Восстановление» (от 36 000 ₽)">
+                Выбрать пакет
+              </button>
+            </div>
+          </article>
+
+          <article class="package-card package-card--featured">
+            <div class="package-top">
+              <span class="package-code">02 / ХИТ ДЛЯ НОВЫХ АВТО</span>
+              <h3>Новый автомобиль</h3>
+              <p>Защищаем все уязвимые зоны от сколов на трассе, а остальной кузов — керамикой.</p>
+            </div>
+            <ul class="package-list">
+              <li>Полиуретан 200 мкм на всю переднюю часть и фары</li>
+              <li>Защита зон под ручками, порогов и зоны погрузки</li>
+              <li>Керамическое покрытие 9H на свободные элементы</li>
+              <li>Защита кожи салона и экранов мультимедиа</li>
+            </ul>
+            <div class="package-foot">
+              <div class="package-price">от 89 000 ₽ <span>3 дня</span></div>
+              <button class="btn btn-primary btn-full package-pick" type="button" data-package="Пакет «Новый автомобиль» (от 89 000 ₽)">
+                Выбрать пакет
+              </button>
+            </div>
+          </article>
+
+          <article class="package-card">
+            <div class="package-top">
+              <span class="package-code">03 / МАКСИМУМ</span>
+              <h3>Полная броня</h3>
+              <p>Полная защита кузова и салона на 5+ лет. Можно выбрать глянец или глубокий сатиновый мат.</p>
+            </div>
+            <ul class="package-list">
+              <li>Полная оклейка кузова полиуретаном с подворотами</li>
+              <li>Антихром молдингов и защита глянцевых стоек</li>
+              <li>Гидрофобный топ-коат поверх плёнки и на стёкла</li>
+              <li>Полная защита салона + первый контрольный осмотр</li>
+            </ul>
+            <div class="package-foot">
+              <div class="package-price">от 215 000 ₽ <span>5–6 дней</span></div>
+              <button class="btn btn-outline btn-full package-pick" type="button" data-package="Пакет «Полная броня» (от 215 000 ₽)">
+                Выбрать пакет
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process">
+      <div class="container process-grid">
+        <div class="process-media">
+          <img
+            src="assets/apex-craft.jpg"
+            alt="Мастер детейлинга полирует крыло автомобиля под инспекционным светом"
+            width="1200"
+            height="900"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="process-copy">
+          <p class="eyebrow">03 · Стандарты студии</p>
+          <h2>Технология без компромиссов</h2>
+          <p class="process-lead">
+            Не режем плёнку по лаку и не отдаём машину без проверки на следующий день. Все этапы фиксируются на фото и приходят вам в мессенджер.
+          </p>
+
+          <ol class="steps-list">
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Диагностика толщиномером</h3>
+                <p>Замеряем ЛКП, проверяем перекрашенные детали и согласовываем точную смету до приёмки.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Стерильная подготовка</h3>
+                <p>Удаляем битум, металлические вкрапления и старые составы в закрытом обеспыленном боксе.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Аккуратная оклейка и выдержка</h3>
+                <p>Работаем по лекалам или с безопасным подворотом, выдерживаем авто 12 часов в тепле.</p>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <h3>Контроль через 14 дней</h3>
+                <p>Выдаём гарантийный паспорт и приглашаем на бесплатную контрольную мойку и проверку краёв.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div>
+          <p class="eyebrow">04 · Частые вопросы</p>
+          <h2>Честно о защите и уходе</h2>
+          <p class="section-note">
+            Короткие ответы на вопросы, которые чаще всего задают перед первой оклейкой или полировкой.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Пожелтеет ли полиуретановая плёнка через пару лет?</summary>
+            <p>Мы работаем только с алифатическим полиуретаном с UV-фильтром. Он не мутнеет и не желтеет даже на белых автомобилях в течение всего срока гарантии — до 5 лет.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли мыть машину на обычной мойке после оклейки?</summary>
+            <p>Да, через 7 дней после выдачи. Единственная рекомендация — не подносить сопло АВД ближе 30 см к стыкам. Подробную памятку по уходу выдаём вместе с гарантией.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Что лучше выбрать — плёнку или керамику?</summary>
+            <p>Это разные задачи: полиуретан физически спасает от гравия, сколов и притёртостей на парковке. Керамика даёт глубокий блеск, защиту от реагентов и эффект самоочистки. Идеальная связка — плёнка на зоны риска и керамика на остальной кузов.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как происходит оплата?</summary>
+            <p>Без предоплаты за воздух: фиксируем цену в заказ-наряде при приёмке, оплачиваете работу после осмотра готового автомобиля под инспекционным светом.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow">05 · Запись</p>
+          <h2>Запишитесь на бесплатный осмотр</h2>
+          <p class="booking-lead">
+            Оставьте марку автомобиля и удобный мессенджер — перезвоним или напишем в Telegram за 15 минут с точным расчётом и свободными окнами.
+          </p>
+
+          <dl class="contact-meta">
+            <div>
+              <dt>Адрес студии</dt>
+              <dd>Екатеринбург, ул. Радищева, 6А (подземный паркинг)</dd>
+            </div>
+            <div>
+              <dt>Режим работы</dt>
+              <dd>Ежедневно, 09:00 — 21:00</dd>
+            </div>
+            <div>
+              <dt>Связь</dt>
+              <dd>Telegram · WhatsApp · Телефон по запросу</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-row">
+            <label for="client-name">Ваше имя</label>
+            <input id="client-name" name="name" type="text" placeholder="Например, Дмитрий" required />
+          </div>
+
+          <div class="form-row">
+            <label for="client-contact">Телефон или Telegram</label>
+            <input id="client-contact" name="contact" type="text" placeholder="+7 (900) 000-00-00 или @username" required />
+          </div>
+
+          <div class="form-row">
+            <label for="client-car">Автомобиль и год выпуска</label>
+            <input id="client-car" name="car" type="text" placeholder="Например, BMW X5 2024" />
+          </div>
+
+          <div class="form-row">
+            <label for="client-plan">Выбранный расчёт / задача</label>
+            <textarea id="client-plan" name="plan" rows="3" placeholder="Опишите задачу или нажмите кнопку в калькуляторе выше"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit">Отправить заявку</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 АПЕКС Детейлинг</span>
+      <a href="../../index.html" class="back-portfolio">← Вернуться в портфолио cosmo.</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

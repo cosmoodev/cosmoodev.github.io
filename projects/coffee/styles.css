@@ -373,9 +373,16 @@ h1 em {
   pointer-events: none;
 }
 
-.cup-art {
+.cup-art,
+.hero-photo {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.arch:hover .hero-photo {
+  transform: scale(1.03);
 }
 
 .ring {
@@ -408,19 +415,20 @@ h1 em {
 .sticker {
   position: absolute;
   right: -8px;
-  bottom: 16%;
+  bottom: 14%;
   display: grid;
   place-content: center;
-  width: 116px;
-  height: 116px;
+  width: 118px;
+  height: 118px;
+  padding: 12px;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 12px 30px rgba(110, 46, 22, 0.24);
   color: var(--cream);
-  font-size: 0.67rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1.35;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
   text-align: center;
   text-transform: uppercase;
   transform: rotate(8deg);
