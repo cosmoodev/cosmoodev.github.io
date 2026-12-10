@@ -287,10 +287,10 @@ ol {
 
 h1 {
   margin-top: 18px;
-  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-size: clamp(2.3rem, 4.3vw, 3.75rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
