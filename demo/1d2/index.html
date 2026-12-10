@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0A0B0E" />
+  <title>1Д2 — демо-сайт от cosmo.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../projects/detailing/styles.css?v=2" />
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="demo-banner-inner">
+      <span>Персональное демо для «1Д2» от <strong>cosmo.</strong> · Доработаю под вас с заявками в Telegram за 3 500–5 000 ₽</span>
+      <a href="https://t.me/merkyloov" target="_blank" rel="noopener">Забрать этот сайт → @merkyloov</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>1Д2</span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#process">Стандарты</a>
+        <a href="#booking">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#calculator">Рассчитать цену</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Меню</button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#process">Стандарты</a>
+      <a href="#booking">Записаться</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Детейлинг и автомойка · Екатеринбург</p>
+          <h1>Полировка, химчистка <span>и&nbsp;детейлинг-мойка</span>.</h1>
+          <p class="hero-lead">Возвращаем блеск кузову, делаем глубокую химчистку салона, моем двигатель и днище в тёплом боксе на 40-летия Комсомола. Есть зал ожидания и запись онлайн.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculator">Рассчитать стоимость</a>
+            <a class="btn btn-outline" href="https://t.me/+79122196786" target="_blank" rel="noopener">Написать в Telegram</a>
+          </div>
+          <ul class="hero-metrics">
+            <li><strong>5.0 ★</strong><span>43 отзыва в 2ГИС</span></li>
+            <li><strong>от 1 000 ₽</strong><span>комплексная мойка</span></li>
+            <li><strong>09:00–21:00</strong><span>ежедневно</span></li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img src="../../projects/detailing/assets/apex-hero.jpg" alt="Автомобиль в чистом боксе студии 1Д2" width="1408" height="792" fetchpriority="high" />
+          </div>
+          <div class="hero-strip">
+            <span>Екатеринбург, ул. 40-летия Комсомола, 1д/2</span>
+            <span>Ежедневно, 09:00 — 21:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · Онлайн-расчёт</p>
+            <h2>Калькулятор стоимости</h2>
+          </div>
+          <p class="section-note">
+            Выберите класс автомобиля и нужные услуги — предварительная смета обновится мгновенно.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-controls">
+            <div class="calc-block">
+              <p class="calc-label">Шаг 1 — Класс автомобиля</p>
+              <div class="class-pills">
+                <button class="class-pill is-active" type="button" data-multiplier="1" data-class-name="Седан / хэтчбек" aria-pressed="true">
+                  <strong>Седан / купе</strong>
+                  <span>BMW 3, Camry, Audi A4</span>
+                </button>
+                <button class="class-pill" type="button" data-multiplier="1.15" data-class-name="Кроссовер" aria-pressed="false">
+                  <strong>Кроссовер</strong>
+                  <span>BMW X3, Tiguan, Monjaro</span>
+                </button>
+                <button class="class-pill" type="button" data-multiplier="1.32" data-class-name="Внедорожник / люкс" aria-pressed="false">
+                  <strong>Внедорожник / люкс</strong>
+                  <span>BMW X5, Cayenne, Land Cruiser</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <p class="calc-label">Шаг 2 — Выберите услуги</p>
+              <div class="service-checks">
+                <label class="service-check"><input type="checkbox" value="Полировка кузова + защита воском/керамикой" data-price="28000" data-days="2" checked /><span class="check-box" aria-hidden="true"></span><span class="check-info"><strong>Полировка кузова + защита воском/керамикой</strong><small>Удаление царапин и восстановление глянца</small></span><span class="check-price" data-base-price="28000">28 000 ₽</span></label>
+                <label class="service-check"><input type="checkbox" value="Глубокая химчистка салона" data-price="14000" data-days="1" checked /><span class="check-box" aria-hidden="true"></span><span class="check-info"><strong>Глубокая химчистка салона</strong><small>Потолок, сиденья, ковролин, пластик и багажник</small></span><span class="check-price" data-base-price="14000">14 000 ₽</span></label>
+                <label class="service-check"><input type="checkbox" value="Комплексная детейлинг-мойка" data-price="2500" data-days="1" /><span class="check-box" aria-hidden="true"></span><span class="check-info"><strong>Комплексная детейлинг-мойка</strong><small>Трёхфазная мойка, уборка салона и чернение</small></span><span class="check-price" data-base-price="2500">2 500 ₽</span></label>
+                <label class="service-check"><input type="checkbox" value="Мойка двигателя и днища авто" data-price="6500" data-days="1" /><span class="check-box" aria-hidden="true"></span><span class="check-info"><strong>Мойка двигателя и днища авто</strong><small>Безопасная очистка паром и консервация</small></span><span class="check-price" data-base-price="6500">6 500 ₽</span></label>
+                <label class="service-check"><input type="checkbox" value="Локальный кузовной ремонт" data-price="18000" data-days="2" /><span class="check-box" aria-hidden="true"></span><span class="check-info"><strong>Локальный кузовной ремонт</strong><small>Устранение сколов и притёртостей</small></span><span class="check-price" data-base-price="18000">18 000 ₽</span></label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <p class="summary-kicker">Предварительная смета</p>
+            <div class="summary-total" id="calc-total">0 ₽</div>
+            <p class="summary-meta">
+              <span id="calc-class-display">Седан / хэтчбек</span> · срок: <strong id="calc-days">—</strong>
+            </p>
+            <ul class="summary-list" id="calc-list"></ul>
+            <div class="summary-bonus" id="calc-bonus" hidden>
+              Бонус при комплексной заявке: <strong>гидрофобное покрытие лобового стекла</strong>.
+            </div>
+            <button class="btn btn-primary btn-full" id="apply-calc" type="button">
+              Зафиксировать расчёт и записаться
+            </button>
+            <p class="summary-hint">Точную цену и свободные окна подтвердим в Telegram за 10 минут.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process">
+      <div class="container process-grid">
+        <div class="process-media">
+          <img src="../../projects/detailing/assets/apex-craft.jpg" alt="Работа мастера студии 1Д2" width="1200" height="900" loading="lazy" />
+        </div>
+        <div class="process-copy">
+          <p class="eyebrow">02 · Стандарты</p>
+          <h2>Аккуратная работа без сюрпризов в смете</h2>
+          <p class="process-lead">Перед началом работ осматриваем автомобиль, согласуем объём и отправляем фотоотчёт в мессенджер.</p>
+          <ol class="steps-list">
+            <li><span>01</span><div><h3>Осмотр и точная смета</h3><p>Проверяем состояние кузова или салона и фиксируем цену до старта.</p></div></li>
+            <li><span>02</span><div><h3>Чистая подготовка</h3><p>Работаем в тёплом боксе с профильной химией и оборудованием.</p></div></li>
+            <li><span>03</span><div><h3>Контроль качества</h3><p>Принимаете автомобиль лично при хорошем освещении, оплата по факту.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow">03 · Контакты и запись</p>
+          <h2>Запишитесь в «1Д2»</h2>
+          <p class="booking-lead">Оставьте марку автомобиля и контакт — ответим в ближайшее время и подберём удобное окно.</p>
+          <dl class="contact-meta">
+            <div><dt>Адрес</dt><dd>Екатеринбург, ул. 40-летия Комсомола, 1д/2</dd></div>
+            <div><dt>Режим работы</dt><dd>Ежедневно, 09:00 — 21:00</dd></div>
+            <div><dt>Связь</dt><dd>Telegram · WhatsApp · +7 912 219-67-86</dd></div>
+          </dl>
+        </div>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-row">
+            <label for="client-name">Ваше имя</label>
+            <input id="client-name" name="name" type="text" placeholder="Например, Дмитрий" required />
+          </div>
+          <div class="form-row">
+            <label for="client-contact">Телефон или Telegram</label>
+            <input id="client-contact" name="contact" type="text" placeholder="+7 (900) 000-00-00" required />
+          </div>
+          <div class="form-row">
+            <label for="client-car">Автомобиль</label>
+            <input id="client-car" name="car" type="text" placeholder="Например, BMW X5" />
+          </div>
+          <div class="form-row">
+            <label for="client-plan">Расчёт / задача</label>
+            <textarea id="client-plan" name="plan" rows="3" placeholder="Опишите задачу или нажмите кнопку в калькуляторе"></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Отправить заявку</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Персональный концепт-сайт для «1Д2»</span>
+      <a href="https://t.me/merkyloov" class="back-portfolio" target="_blank" rel="noopener">Сделано в cosmo. · Забрать сайт за 3 500 ₽ →</a>
+    </div>
+  </footer>
+
+  <script src="../../projects/detailing/script.js"></script>
+</body>
+</html>
