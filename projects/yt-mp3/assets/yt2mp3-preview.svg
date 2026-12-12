@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="Интерфейс YT2MP3 — конвертер YouTube видео в MP3 с битрейтом до 320 kbps">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f4ef" />
+      <stop offset="1" stop-color="#eae6dc" />
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#161513" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#bgGrad)" />
+
+  <!-- Top bar -->
+  <g transform="translate(210, 72)">
+    <rect x="0" y="0" width="42" height="42" rx="11" fill="#d93025" />
+    <path d="M16 28V15l13-2v12" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="13" cy="28" r="3" fill="none" stroke="#ffffff" stroke-width="2.4" />
+    <circle cx="26" cy="26" r="3" fill="none" stroke="#ffffff" stroke-width="2.4" />
+    <text x="56" y="28" fill="#161513" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4">YT2MP3</text>
+
+    <rect x="752" y="4" width="268" height="34" rx="17" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.5" />
+    <circle cx="772" cy="21" r="5" fill="#157a46" />
+    <text x="786" y="26" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">FFmpeg + yt-dlp · Готов</text>
+  </g>
+
+  <!-- Heading -->
+  <g transform="translate(210, 178)">
+    <text x="0" y="0" fill="#161513" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.4">YouTube в MP3</text>
+    <text x="0" y="40" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="400">Мгновенная конвертация аудиопотока через FFmpeg с обложкой и ID3-тегами</text>
+  </g>
+
+  <!-- Main workbench card -->
+  <g transform="translate(210, 260)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="1020" height="222" rx="20" fill="#ffffff" />
+
+    <!-- URL input -->
+    <rect x="26" y="26" width="760" height="66" rx="14" fill="#f9f8f4" stroke="#161513" stroke-width="2" />
+    <text x="54" y="65" fill="#161513" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">https://www.youtube.com/watch?v=dQw4w9WgXcQ</text>
+    <rect x="676" y="40" width="96" height="38" rx="8" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.5" />
+    <text x="724" y="64" text-anchor="middle" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Вставить</text>
+
+    <!-- Primary CTA -->
+    <rect x="802" y="26" width="192" height="66" rx="14" fill="#d93025" />
+    <text x="898" y="65" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Скачать MP3</text>
+
+    <!-- Divider -->
+    <line x1="26" y1="116" x2="994" y2="116" stroke="#dfdcd2" stroke-width="1.5" />
+
+    <!-- Controls -->
+    <text x="26" y="164" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Качество MP3</text>
+    <rect x="148" y="138" width="352" height="42" rx="11" fill="#ece9e0" />
+    <rect x="153" y="143" width="84" height="32" rx="8" fill="#ffffff" />
+    <text x="195" y="164" text-anchor="middle" fill="#161513" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">320 kbps</text>
+    <text x="280" y="164" text-anchor="middle" fill="#58554d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">256 kbps</text>
+    <text x="366" y="164" text-anchor="middle" fill="#58554d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">192 kbps</text>
+    <text x="452" y="164" text-anchor="middle" fill="#58554d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">128 kbps</text>
+
+    <!-- Toggles -->
+    <rect x="598" y="147" width="22" height="22" rx="6" fill="#161513" />
+    <path d="M604 158l4 4 8-8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="630" y="164" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">Обложка и ID3-теги</text>
+
+    <rect x="818" y="147" width="22" height="22" rx="6" fill="#161513" />
+    <path d="M824 158l4 4 8-8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="850" y="164" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500">Автоскачивание</text>
+  </g>
+
+  <!-- Ready Track Card -->
+  <g transform="translate(210, 524)">
+    <rect x="0" y="0" width="1020" height="172" rx="16" fill="#ffffff" stroke="#cde3d5" stroke-width="1.5" />
+
+    <!-- Thumbnail -->
+    <rect x="22" y="22" width="84" height="62" rx="10" fill="#18181b" />
+    <circle cx="64" cy="53" r="16" fill="#d93025" />
+    <polygon points="59,46 73,53 59,60" fill="#ffffff" />
+
+    <!-- Track Meta -->
+    <text x="124" y="45" fill="#161513" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Lofi Synthwave Session — Midnight Studio Mix</text>
+    <text x="124" y="74" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="15">Cosmo Audio Lab</text>
+    <rect x="256" y="55" width="82" height="24" rx="7" fill="#ece9e0" />
+    <text x="297" y="72" text-anchor="middle" fill="#58554d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">320 kbps</text>
+    <rect x="348" y="55" width="96" height="24" rx="7" fill="#e6f4ec" />
+    <text x="396" y="72" text-anchor="middle" fill="#157a46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">MP3 готов</text>
+    <text x="458" y="72" fill="#7a766d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">03:42 · 8.5 МБ</text>
+
+    <!-- Download button -->
+    <rect x="832" y="30" width="164" height="44" rx="10" fill="#161513" />
+    <text x="914" y="57" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Скачать MP3</text>
+
+    <!-- Player strip -->
+    <rect x="22" y="104" width="974" height="46" rx="10" fill="#f9f8f4" stroke="#dfdcd2" stroke-width="1.5" />
+    <circle cx="48" cy="127" r="14" fill="#161513" />
+    <polygon points="44,121 55,127 44,133" fill="#ffffff" />
+    <rect x="78" y="124" width="790" height="6" rx="3" fill="#dfdcd2" />
+    <rect x="78" y="124" width="320" height="6" rx="3" fill="#d93025" />
+    <circle cx="398" cy="127" r="7" fill="#d93025" />
+    <text x="890" y="132" fill="#58554d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">01:28 / 03:42</text>
+  </g>
+
+  <!-- Active conversion card -->
+  <g transform="translate(210, 718)">
+    <rect x="0" y="0" width="1020" height="118" rx="16" fill="#ffffff" stroke="#dfdcd2" stroke-width="1.5" />
+    <text x="26" y="40" fill="#161513" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Ambient Focus Track — Live Recording</text>
+    <text x="26" y="68" fill="#58554d" font-family="system-ui, -apple-system, sans-serif" font-size="14">Конвертируем в MP3 (320 кбит/с)…</text>
+    <text x="994" y="68" text-anchor="end" fill="#7a766d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">88%</text>
+    <rect x="26" y="84" width="968" height="8" rx="4" fill="#ece9e0" />
+    <rect x="26" y="84" width="852" height="8" rx="4" fill="#b4690e" />
+  </g>
+</svg>

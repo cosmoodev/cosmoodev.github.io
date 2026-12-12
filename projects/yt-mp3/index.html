@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YT2MP3 — веб-инструмент для скачивания аудио с YouTube и мгновенной конвертации в MP3 через FFmpeg с битрейтом до 320 kbps и ID3-тегами." />
+  <title>YT2MP3 — Скачать и конвертировать YouTube в MP3</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../../index.html#projects" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Портфолио</span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true">/</span>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span class="brand-name">YT2MP3</span>
+        </div>
+      </div>
+
+      <div class="engine-status" id="engine-status" title="Режим работы конвертера">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="engine-status-text">Подключение…</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="hero-header">
+        <h1>YouTube в MP3</h1>
+        <p class="subtitle">Вставьте ссылку на видео — сервис сразу скачает аудиодорожку, перекодирует её через FFmpeg и отдаст готовый MP3 с обложкой и тегами.</p>
+      </section>
+
+      <section class="workbench" aria-label="Конвертер ссылок">
+        <form id="convert-form" class="url-form" novalidate>
+          <div class="input-row">
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </span>
+              <input
+                id="url-input"
+                type="url"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://www.youtube.com/watch?v=..."
+                aria-label="Ссылка на видео YouTube"
+                required
+              />
+              <button type="button" id="clear-btn" class="icon-btn hidden" title="Очистить поле" aria-label="Очистить поле">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+              <button type="button" id="paste-btn" class="paste-btn" title="Вставить из буфера обмена">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                </svg>
+                <span>Вставить</span>
+              </button>
+            </div>
+            <button type="submit" id="submit-btn" class="primary-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              <span>Скачать MP3</span>
+            </button>
+          </div>
+
+          <div id="form-error" class="form-error hidden" role="alert"></div>
+
+          <div id="demo-notice" class="demo-notice hidden">
+            <span>Статический демо-режим (GitHub Pages): метаданные видео подтягиваются напрямую с YouTube, а этапы загрузки и конвертации эмулируются в браузере. Для реального скачивания MP3 нужен запущенный Python + FFmpeg сервер.</span>
+            <div class="demo-samples">
+              <span class="demo-samples-label">Быстрый тест:</span>
+              <button type="button" class="sample-btn" data-url="https://www.youtube.com/watch?v=jNQXAC9IVRw">Me at the zoo</button>
+              <button type="button" class="sample-btn" data-url="https://www.youtube.com/watch?v=jfKfPfyJRdk">Lofi Girl Radio</button>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="control-group">
+              <span class="control-label">Качество MP3</span>
+              <div class="segmented" role="radiogroup" aria-label="Битрейт MP3">
+                <button type="button" class="seg-btn active" data-bitrate="320" aria-pressed="true">320 kbps</button>
+                <button type="button" class="seg-btn" data-bitrate="256" aria-pressed="false">256 kbps</button>
+                <button type="button" class="seg-btn" data-bitrate="192" aria-pressed="false">192 kbps</button>
+                <button type="button" class="seg-btn" data-bitrate="128" aria-pressed="false">128 kbps</button>
+              </div>
+            </div>
+
+            <div class="toggles-group">
+              <label class="toggle-chip">
+                <input type="checkbox" id="opt-tags" checked />
+                <span class="toggle-box" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>Обложка и ID3-теги</span>
+              </label>
+
+              <label class="toggle-chip">
+                <input type="checkbox" id="opt-autodownload" checked />
+                <span class="toggle-box" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>Автоскачивание</span>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <div id="preview-strip" class="preview-strip hidden" aria-live="polite">
+          <div class="preview-thumb-wrap">
+            <img id="preview-thumb" alt="" />
+          </div>
+          <div class="preview-meta">
+            <div id="preview-title" class="preview-title"></div>
+            <div class="preview-sub">
+              <span id="preview-uploader"></span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span id="preview-duration" class="mono"></span>
+            </div>
+          </div>
+          <span class="preview-badge">Готово к конвертации</span>
+        </div>
+      </section>
+
+      <section class="queue-section" aria-label="Загрузки и готовые треки">
+        <div class="queue-header">
+          <h2>Треки</h2>
+          <button type="button" id="clear-done-btn" class="text-btn hidden">Очистить завершённые</button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+          </div>
+          <p class="empty-title">Здесь появятся ваши MP3</p>
+          <p class="empty-desc">Поддерживаются обычные видео, Shorts и ссылки на YouTube Music. Можно запускать несколько треков подряд.</p>
+        </div>
+
+        <ul id="jobs-list" class="jobs-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
