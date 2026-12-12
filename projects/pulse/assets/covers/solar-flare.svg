@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#240B14"/>
+      <stop offset="100%" stop-color="#FFB020"/>
+    </linearGradient>
+    <radialGradient id="r" cx="0.65" cy="0.35" r="0.6">
+      <stop offset="0%" stop-color="#FF3B5C" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#240B14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#g)"/>
+  <rect width="480" height="480" fill="url(#r)"/>
+  <circle cx="240" cy="240" r="142" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+  <circle cx="240" cy="240" r="92" fill="none" stroke="rgba(255,255,255,0.36)" stroke-width="1.5"/>
+  <circle cx="240" cy="240" r="24" fill="rgba(255,255,255,0.9)"/>
+  <text x="32" y="444" fill="rgba(255,255,255,0.72)" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="2">CLUB // 128</text>
+</svg>

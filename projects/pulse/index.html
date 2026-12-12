@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pulse Music — стриминговый музыкальный веб-сервис с Моей волной, лайками, полноэкранным плеером и синхронизированным текстом песен." />
+  <title>Pulse — Музыка и Моя волна</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="../../index.html#projects" class="back-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Портфолио</span>
+        </a>
+
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="9" fill="#FF3B5C" />
+              <path d="M7 17H11L13.5 10L17.5 22L20.5 14L22.5 17H25" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name">Pulse</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Разделы">
+        <button type="button" class="nav-btn active" data-tab="wave">
+          <span class="nav-dot"></span>
+          <span>Моя волна</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="search">
+          <span>Поиск отовсюду</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="likes">
+          <span>Любимое</span>
+          <span class="nav-badge" id="likes-count">2</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="add">
+          <span>Добавить трек</span>
+        </button>
+      </nav>
+
+      <div class="playlists-box">
+        <div class="playlists-head">
+          <span>Плейлисты</span>
+          <button type="button" id="new-pl-toggle" class="icon-mini" title="Создать плейлист">+</button>
+        </div>
+        <form id="new-pl-form" class="hidden">
+          <input type="text" id="new-pl-input" placeholder="Название плейлиста..." />
+        </form>
+        <div id="sidebar-playlists" class="playlists-list"></div>
+      </div>
+
+      <div class="portfolio-note">
+        <strong>Демо-версия для GitHub Pages</strong>
+        <span>Работает прямо в браузере: встроенные WAV-треки, живой поиск Audius + iTunes, YouTube IFrame и тексты LRCLIB.</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <a href="../../index.html#projects" class="mobile-back">← Портфолио</a>
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input id="search-input" type="search" placeholder="Поиск по Audius, iTunes и медиатеке..." />
+        </div>
+        <button type="button" class="top-cta" id="open-add-btn">+ Загрузить / URL</button>
+      </header>
+
+      <div class="content-wrap">
+        <!-- WAVE TAB -->
+        <section id="tab-wave" class="tab-panel active">
+          <div class="wave-hero" id="wave-hero">
+            <div class="wave-glow" aria-hidden="true"></div>
+            <div class="wave-info">
+              <h1>Моя волна</h1>
+              <p id="wave-subtitle">Умный микс подстраивается под твои лайки и настроение, смешивая локальную библиотеку и открытые потоки Audius.</p>
+              <div class="wave-actions">
+                <button type="button" id="wave-play-btn" class="btn-primary">
+                  <span id="wave-play-label">Включить волну</span>
+                </button>
+                <button type="button" id="wave-refresh-btn" class="btn-ghost">Обновить микс</button>
+              </div>
+            </div>
+            <div class="mood-chips" id="mood-chips">
+              <button type="button" class="chip active" data-mood="all">Все вкусы</button>
+              <button type="button" class="chip" data-mood="energy">Энергия</button>
+              <button type="button" class="chip" data-mood="chill">Чилл</button>
+              <button type="button" class="chip" data-mood="focus">Фокус</button>
+              <button type="button" class="chip" data-mood="night">Ночь</button>
+              <button type="button" class="chip" data-mood="lofi">Lo-Fi</button>
+            </div>
+          </div>
+
+          <div class="section-head-row">
+            <h2>В потоке сейчас</h2>
+            <span class="muted-count" id="catalog-count"></span>
+          </div>
+          <div id="wave-track-list" class="track-list"></div>
+        </section>
+
+        <!-- SEARCH TAB -->
+        <section id="tab-search" class="tab-panel">
+          <div class="section-head-row">
+            <h1>Поиск отовсюду</h1>
+            <div class="source-pills" id="search-sources">
+              <button type="button" class="chip active" data-source="all">Все</button>
+              <button type="button" class="chip" data-source="audius">Audius</button>
+              <button type="button" class="chip" data-source="itunes">iTunes</button>
+              <button type="button" class="chip" data-source="local">Медиатека</button>
+            </div>
+          </div>
+          <div id="search-results" class="track-list">
+            <div class="empty-box">Введите артиста или трек (например: <strong>Daft Punk</strong>, <strong>Synthwave</strong>, <strong>Miyagi</strong>).</div>
+          </div>
+        </section>
+
+        <!-- LIKES TAB -->
+        <section id="tab-likes" class="tab-panel">
+          <div class="section-head-row">
+            <div>
+              <h1>Любимое</h1>
+              <p class="muted-sub" id="likes-subtitle">На основе лайков строится «Моя волна»</p>
+            </div>
+            <button type="button" id="play-likes-btn" class="btn-primary">Слушать всё</button>
+          </div>
+          <div id="likes-track-list" class="track-list"></div>
+        </section>
+
+        <!-- ADD TRACK TAB -->
+        <section id="tab-add" class="tab-panel">
+          <h1>Добавить трек</h1>
+          <p class="muted-sub">Выберите локальный аудиофайл (MP3/WAV) или вставьте ссылку на YouTube / прямой MP3-поток.</p>
+          <form id="add-track-form" class="add-card">
+            <div class="add-grid">
+              <label class="drop-zone">
+                <input type="file" id="local-audio-file" accept="audio/*" hidden />
+                <strong id="local-file-label">Выбрать аудиофайл с устройства</strong>
+                <span>Проигрывается мгновенно в браузере</span>
+              </label>
+              <div class="field-col">
+                <label>Или ссылка (YouTube / прямой MP3 URL)
+                  <input type="url" id="add-url-input" placeholder="https://www.youtube.com/watch?v=..." />
+                </label>
+                <label>Название (необязательно)
+                  <input type="text" id="add-title-input" placeholder="Авто из ссылки или файла" />
+                </label>
+                <label>Исполнитель
+                  <input type="text" id="add-artist-input" placeholder="Имя артиста" />
+                </label>
+              </div>
+            </div>
+            <div id="add-feedback" class="feedback hidden"></div>
+            <button type="submit" class="btn-primary">Добавить в Pulse</button>
+          </form>
+        </section>
+
+        <!-- PLAYLIST TAB -->
+        <section id="tab-playlist" class="tab-panel">
+          <div class="section-head-row">
+            <div>
+              <h1 id="pl-view-title">Плейлист</h1>
+              <p class="muted-sub" id="pl-view-desc"></p>
+            </div>
+            <button type="button" id="play-pl-btn" class="btn-primary">Включить плейлист</button>
+          </div>
+          <div id="playlist-track-list" class="track-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <button type="button" class="m-nav-btn active" data-tab="wave">Волна</button>
+    <button type="button" class="m-nav-btn" data-tab="search">Поиск</button>
+    <button type="button" class="m-nav-btn" data-tab="likes">Любимое</button>
+    <button type="button" class="m-nav-btn" data-tab="add">Добавить</button>
+  </nav>
+
+  <!-- Persistent Bottom Player Bar -->
+  <footer class="player-bar">
+    <div class="player-left">
+      <button type="button" id="fs-open-btn" class="cover-btn" title="Полноэкранный плеер (F)">
+        <img id="player-cover" src="assets/covers/midnight-pulse.svg" alt="" />
+      </button>
+      <div class="player-meta">
+        <button type="button" id="player-title-btn" class="player-title">Выберите трек</button>
+        <div id="player-artist" class="player-artist">Pulse Originals</div>
+      </div>
+      <button type="button" id="player-like-btn" class="heart-btn" aria-label="Лайк">♡</button>
+    </div>
+
+    <div class="player-center">
+      <div class="transport-row">
+        <button type="button" id="prev-btn" class="ctrl-btn" aria-label="Предыдущий">⏮</button>
+        <button type="button" id="play-pause-btn" class="play-circle" aria-label="Пауза / Воспроизведение">▶</button>
+        <button type="button" id="next-btn" class="ctrl-btn" aria-label="Следующий">⏭</button>
+      </div>
+      <div class="scrub-row">
+        <span id="time-current" class="time-num">0:00</span>
+        <div id="player-waveform" class="waveform-bar" role="slider" aria-label="Перемотка"></div>
+        <span id="time-total" class="time-num">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <input type="range" id="volume-slider" min="0" max="1" step="0.02" value="0.85" aria-label="Громкость" />
+      <button type="button" id="fs-expand-btn" class="ctrl-btn" title="Полноэкранный режим">⤢</button>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Player Modal -->
+  <div id="fullscreen-modal" class="fs-modal hidden" role="dialog" aria-modal="true" aria-label="Полноэкранный плеер">
+    <div class="fs-backdrop" id="fs-backdrop"></div>
+    <div class="fs-top">
+      <button type="button" id="fs-close-btn" class="btn-ghost">Свернуть (Esc)</button>
+      <span id="fs-source-badge" class="fs-badge">Pulse</span>
+    </div>
+    <div class="fs-body">
+      <div class="fs-left">
+        <img id="fs-cover" class="fs-cover" src="assets/covers/midnight-pulse.svg" alt="" />
+        <h2 id="fs-title">Midnight Pulse</h2>
+        <p id="fs-artist">Kairo &amp; Nori</p>
+        <div id="fs-waveform" class="waveform-bar waveform-lg"></div>
+        <div class="fs-times">
+          <span id="fs-time-cur">0:00</span>
+          <span id="fs-time-dur">0:00</span>
+        </div>
+        <div class="fs-controls">
+          <button type="button" id="fs-prev-btn" class="ctrl-btn">⏮</button>
+          <button type="button" id="fs-play-btn" class="play-circle play-lg">▶</button>
+          <button type="button" id="fs-next-btn" class="ctrl-btn">⏭</button>
+          <button type="button" id="fs-like-btn" class="heart-btn">♡</button>
+        </div>
+      </div>
+
+      <div class="fs-right">
+        <div class="fs-tabs">
+          <button type="button" class="fs-tab active" data-fstab="queue">Очередь</button>
+          <button type="button" class="fs-tab" data-fstab="lyrics">Текст песни</button>
+        </div>
+        <div id="fs-queue-pane" class="fs-pane active"></div>
+        <div id="fs-lyrics-pane" class="fs-pane"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yt-hidden-host" aria-hidden="true"><div id="pulse-yt-player"></div></div>
+  <audio id="pulse-audio" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
